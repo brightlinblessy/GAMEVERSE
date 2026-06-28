@@ -1,0 +1,27 @@
+mutation CreateProject($name: String!, $firebaseProjectId: String!, $region: String) @auth(level: USER) {
+  project_insert(data: { name: $name, firebaseProjectId: $firebaseProjectId, region: $region })
+}
+
+mutation CreateFunction($name: String!, $triggerType: String!, $runtimeVersion: String!, $projectId: UUID!) @auth(level: USER) {
+  function_insert(data: { 
+    name: $name, 
+    triggerType: $triggerType, 
+    runtimeVersion: $runtimeVersion, 
+    project: { id: $projectId } 
+  })
+}
+
+query ListEnvironments($projectId: UUID!) @auth(level: USER) {
+  environments(where: { projectId: { eq: $projectId } }) {
+    name
+    url
+  }
+}
+
+query GetFunctionLogs($functionId: UUID!) @auth(level: USER) {
+  deploymentLogs(where: { functionId: { eq: $functionId } }, orderBy: [{ timestamp: DESC }]) {
+    timestamp
+    status
+    gitCommitHash
+  }
+}

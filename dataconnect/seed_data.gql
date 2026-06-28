@@ -1,0 +1,39 @@
+mutation SeedDatabase @transaction {
+  project_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      name: "Alpha",
+      firebaseProjectId: "alpha-proj-123"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      name: "Beta",
+      firebaseProjectId: "beta-proj-456"
+    }
+  ])
+  function_insertMany(data: [
+    {
+      id: "660e8400-e29b-41d4-a716-446655440000",
+      name: "AuthFunction",
+      triggerType: "HTTP",
+      runtimeVersion: "nodejs20",
+      projectId: "550e8400-e29b-41d4-a716-446655440000"
+    }
+  ])
+  environment_insertMany(data: [
+    {
+      id: "770e8400-e29b-41d4-a716-446655440000",
+      name: "Production",
+      url: "https://api.alpha.com",
+      projectId: "550e8400-e29b-41d4-a716-446655440000"
+    }
+  ])
+  functionConfig_insertMany(data: [
+    {
+      key: "MAX_RETRIES",
+      value: "3",
+      functionId: "660e8400-e29b-41d4-a716-446655440000",
+      environmentId: "770e8400-e29b-41d4-a716-446655440000"
+    }
+  ])
+}

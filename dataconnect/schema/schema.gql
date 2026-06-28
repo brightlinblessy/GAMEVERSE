@@ -1,0 +1,35 @@
+type Project @table {
+  name: String!
+  firebaseProjectId: String!
+  region: String
+}
+
+type Function @table {
+  name: String!
+  triggerType: String!
+  runtimeVersion: String!
+  description: String
+  memoryAllocation: Int
+  project: Project!
+}
+
+type Environment @table {
+  name: String!
+  url: String!
+  project: Project!
+}
+
+type FunctionConfig @table {
+  key: String!
+  value: String!
+  function: Function!
+  environment: Environment!
+}
+
+type DeploymentLog @table {
+  timestamp: Timestamp!
+  status: String!
+  gitCommitHash: String!
+  function: Function!
+  environment: Environment!
+}
